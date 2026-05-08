@@ -46,22 +46,16 @@ FuchsiaGymKogaPostBattleScript:
 	ld [wJoyIgnore], a
 ; fallthrough
 FuchsiaGymReceiveTM06:
-	ld a, TEXT_FUCHSIAGYM_KOGA_SOUL_BADGE_INFO
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped badge_info text
 	SetEvent EVENT_BEAT_KOGA
 	lb bc, TM_TOXIC, 1
-	call GiveItem
-	jr nc, .BagFull
-	ld a, TEXT_FUCHSIAGYM_KOGA_RECEIVED_TM06
-	ldh [hTextID], a
-	call DisplayTextID
+	; call GiveItem (PML disabled)
+	; jr nc, .BagFull (PML disabled)
+	; PML: skipped received_tm text
 	SetEvent EVENT_GOT_TM06
 	jr .gymVictory
 .BagFull
-	ld a, TEXT_FUCHSIAGYM_KOGA_TM06_NO_ROOM
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped no_room text
 .gymVictory
 	ld hl, wObtainedBadges
 	set BIT_SOULBADGE, [hl]
@@ -113,12 +107,10 @@ FuchsiaGymKogaText:
 	call DisableWaitingAfterTextDisplay
 	jr .done
 .afterBeat
-	ld hl, .PostBattleAdviceText
-	call PrintText
+	; PML: skipped post-battle advice
 	jr .done
 .beforeBeat
-	ld hl, .BeforeBattleText
-	call PrintText
+	; PML: skipped pre-battle text
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]

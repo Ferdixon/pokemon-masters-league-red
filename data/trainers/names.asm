@@ -30,7 +30,7 @@ TrainerNames::
 	li "SCIENTIST"
 	li "GIOVANNI"
 	li "ROCKET"
-	li "COOLTRAINER♂"
+	li "AUSTIN"
 	li "COOLTRAINER♀"
 	li "BRUNO"
 	li "BROCK"

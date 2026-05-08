@@ -216,8 +216,18 @@ CeladonMartRoof_TextPointers:
 	dw_const CeladonMartRoofCurrentFloorSignText, TEXT_CELADONMARTROOF_CURRENT_FLOOR_SIGN
 
 CeladonMartRoofSuperNerdText:
-	text_far _CeladonMartRoofSuperNerdText
-	text_end
+	text_asm
+	CheckEvent EVENT_2A7
+	jr nz, .beaten
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	SetEvent EVENT_2A7
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	call InitBattleEnemyParameters
+.beaten
+	jp TextScriptEnd
 
 CeladonMartRoofLittleGirlText:
 	text_asm

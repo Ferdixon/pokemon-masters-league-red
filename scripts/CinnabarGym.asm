@@ -144,16 +144,12 @@ CinnabarGymBlainePostBattleScript:
 	ld [wJoyIgnore], a
 ; fallthrough
 CinnabarGymReceiveTM38:
-	ld a, TEXT_CINNABARGYM_BLAINE_VOLCANO_BADGE_INFO
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped
 	SetEvent EVENT_BEAT_BLAINE
 	lb bc, TM_FIRE_BLAST, 1
 	call GiveItem
 	jr nc, .BagFull
-	ld a, TEXT_CINNABARGYM_BLAINE_RECEIVED_TM38
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped
 	SetEvent EVENT_GOT_TM38
 	jr .gymVictory
 .BagFull
@@ -219,12 +215,10 @@ CinnabarGymBlaineText:
 	call DisableWaitingAfterTextDisplay
 	jp TextScriptEnd
 .afterBeat
-	ld hl, .PostBattleAdviceText
-	call PrintText
+	; PML: skipped
 	jp TextScriptEnd
 .beforeBeat
-	ld hl, .PreBattleText
-	call PrintText
+	; PML: skipped
 	ld hl, .ReceivedVolcanoBadgeText
 	ld de, .ReceivedVolcanoBadgeText
 	call SaveEndBattleTextPointers

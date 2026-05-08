@@ -1,4 +1,4 @@
-SetDebugNewGameParty: ; unreferenced except in _DEBUG
+SetDebugNewGameParty:: ; unreferenced except in _DEBUG
 	ld de, DebugNewGameParty
 .loop
 	ld a, [de]
@@ -17,15 +17,16 @@ DebugNewGameParty: ; unreferenced except in _DEBUG
 	; "Tsunekazu Ishihara: Exeggutor is my favorite. That's because I was
 	; always using this character while I was debugging the program."
 	; From https://web.archive.org/web/20000607152840/http://pocket.ign.com/news/14973.html
-	db EXEGGUTOR, 90
+	db CHARIZARD, 100
 IF DEF(_DEBUG)
 	db MEW, 5
 ELSE
-	db MEW, 20
+	db BLASTOISE, 100
 ENDC
-	db JOLTEON, 56
-	db DUGTRIO, 56
-	db ARTICUNO, 57
+	db VENUSAUR, 100
+	db ALAKAZAM, 100
+	db GENGAR, 100
+	db DRAGONITE, 100
 IF DEF(_DEBUG)
 	db PIKACHU, 5
 ENDC
@@ -125,7 +126,7 @@ IF DEF(_DEBUG)
 
 	ret
 
-DebugSetPokedexEntries:
+DebugSetPokedexEntries::
 IF NUM_POKEMON / 8 != 0
 	ld b, NUM_POKEMON / 8 ; 151 / 8 == 18
 	ld a, %11111111

@@ -63,22 +63,16 @@ VermilionGymLTSurgeAfterBattleScript:
 	ld [wJoyIgnore], a
 
 VermilionGymLTSurgeReceiveTM24Script:
-	ld a, TEXT_VERMILIONGYM_LT_SURGE_THUNDER_BADGE_INFO
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped badge_info text
 	SetEvent EVENT_BEAT_LT_SURGE
 	lb bc, TM_THUNDERBOLT, 1
-	call GiveItem
+	; call GiveItem (PML disabled)
 	jr nc, .bag_full
-	ld a, TEXT_VERMILIONGYM_LT_SURGE_RECEIVED_TM24
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped received_tm text
 	SetEvent EVENT_GOT_TM24
 	jr .gym_victory
 .bag_full
-	ld a, TEXT_VERMILIONGYM_LT_SURGE_TM24_NO_ROOM
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped no_room text
 .gym_victory
 	ld hl, wObtainedBadges
 	set BIT_THUNDERBADGE, [hl]
@@ -125,8 +119,7 @@ VermilionGymLTSurgeText:
 	call PrintText
 	jr .text_script_end
 .before_beat
-	ld hl, .PreBattleText
-	call PrintText
+	; PML: skipped pre-battle text
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]

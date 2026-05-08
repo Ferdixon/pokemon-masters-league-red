@@ -44,22 +44,16 @@ SaffronGymSabrinaPostBattle:
 	ld [wJoyIgnore], a
 
 SaffronGymSabrinaReceiveTM46Script:
-	ld a, TEXT_SAFFRONGYM_SABRINA_MARSH_BADGE_INFO
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped badge_info text
 	SetEvent EVENT_BEAT_SABRINA
 	lb bc, TM_PSYWAVE, 1
-	call GiveItem
-	jr nc, .BagFull
-	ld a, TEXT_SAFFRONGYM_SABRINA_RECEIVED_TM46
-	ldh [hTextID], a
-	call DisplayTextID
+	; call GiveItem (PML disabled)
+	; jr nc, .BagFull (PML disabled)
+	; PML: skipped received_tm text
 	SetEvent EVENT_GOT_TM46
 	jr .gymVictory
 .BagFull
-	ld a, TEXT_SAFFRONGYM_SABRINA_TM46_NO_ROOM
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped no_room text
 .gymVictory
 	ld hl, wObtainedBadges
 	set BIT_MARSHBADGE, [hl]
@@ -114,12 +108,10 @@ SaffronGymSabrinaText:
 	call DisableWaitingAfterTextDisplay
 	jr .done
 .afterBeat
-	ld hl, .PostBattleAdviceText
-	call PrintText
+	; PML: skipped post-battle advice
 	jr .done
 .beforeBeat
-	ld hl, .Text
-	call PrintText
+	; PML: skipped pre-battle text
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]

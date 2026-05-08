@@ -411,7 +411,7 @@ IF DEF(_BLUE)
 ENDC
 
 DebugNewGamePlayerName:
-	db "NINTEN@"
+	db "ASH@"
 
 DebugNewGameRivalName:
-	db "SONY@"
+	db "GARY@"

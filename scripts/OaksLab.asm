@@ -964,110 +964,17 @@ OaksLabLastMonText:
 
 OaksLabOak1Text:
 	text_asm
-	CheckEvent EVENT_PALLET_AFTER_GETTING_POKEBALLS
-	jr nz, .already_got_poke_balls
-	ld hl, wPokedexOwned
-	ld b, wPokedexOwnedEnd - wPokedexOwned
-	call CountSetBits
-	ld a, [wNumSetBits]
-	cp 2
-	jr c, .check_for_poke_balls
-	CheckEvent EVENT_GOT_POKEDEX
-	jr z, .check_for_poke_balls
-.already_got_poke_balls
-	ld hl, .HowIsYourPokedexComingText
-	call PrintText
-	ld a, $1
-	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
-	predef DisplayDexRating
-	jp .done
-.check_for_poke_balls
-	ld b, POKE_BALL
-	call IsItemInBag
-	jr nz, .come_see_me_sometimes
-	CheckEvent EVENT_BEAT_ROUTE22_RIVAL_1ST_BATTLE
-	jr nz, .give_poke_balls
-	CheckEvent EVENT_GOT_POKEDEX
-	jr nz, .mon_around_the_world
-	CheckEventReuseA EVENT_BATTLED_RIVAL_IN_OAKS_LAB
-	jr nz, .check_got_parcel
-	ld a, [wStatusFlags4]
-	bit BIT_GOT_STARTER, a
-	jr nz, .already_got_pokemon
-	ld hl, .WhichPokemonDoYouWantText
-	call PrintText
-	jr .done
-.already_got_pokemon
-	ld hl, .YourPokemonCanFightText
-	call PrintText
-	jr .done
-.check_got_parcel
-	ld b, OAKS_PARCEL
-	call IsItemInBag
-	jr nz, .got_parcel
-	ld hl, .RaiseYourYoungPokemonText
-	call PrintText
-	jr .done
-.got_parcel
-	ld hl, .DeliverParcelText
-	call PrintText
-	call OaksLabScript_RemoveParcel
-	ld a, SCRIPT_OAKSLAB_RIVAL_ARRIVES_AT_OAKS_REQUEST
-	ld [wOaksLabCurScript], a
-	jr .done
-.mon_around_the_world
-	ld hl, .PokemonAroundTheWorldText
-	call PrintText
-	jr .done
-.give_poke_balls
-	CheckAndSetEvent EVENT_GOT_POKEBALLS_FROM_OAK
-	jr nz, .come_see_me_sometimes
-	lb bc, POKE_BALL, 5
-	call GiveItem
-	ld hl, .GivePokeballsText
-	call PrintText
-	jr .done
-.come_see_me_sometimes
-	ld hl, .ComeSeeMeSometimesText
-	call PrintText
-.done
+	CheckEvent EVENT_67F
+	jr nz, .alreadyBeaten
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	SetEvent EVENT_67F
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	call InitBattleEnemyParameters
+.alreadyBeaten
 	jp TextScriptEnd
-
-.WhichPokemonDoYouWantText:
-	text_far _OaksLabOak1WhichPokemonDoYouWantText
-	text_end
-
-.YourPokemonCanFightText:
-	text_far _OaksLabOak1YourPokemonCanFightText
-	text_end
-
-.RaiseYourYoungPokemonText:
-	text_far _OaksLabOak1RaiseYourYoungPokemonText
-	text_end
-
-.DeliverParcelText:
-	text_far _OaksLabOak1DeliverParcelText
-	sound_get_key_item
-	text_far _OaksLabOak1ParcelThanksText
-	text_end
-
-.PokemonAroundTheWorldText:
-	text_far _OaksLabOak1PokemonAroundTheWorldText
-	text_end
-
-.GivePokeballsText:
-	text_far _OaksLabOak1ReceivedPokeballsText
-	sound_get_key_item
-	text_far _OaksLabGivePokeballsExplanationText
-	text_end
-
-.ComeSeeMeSometimesText:
-	text_far _OaksLabOak1ComeSeeMeSometimesText
-	text_end
-
-.HowIsYourPokedexComingText:
-	text_far _OaksLabOak1HowIsYourPokedexComingText
-	text_end
 
 OaksLabPokedexText:
 	text_asm

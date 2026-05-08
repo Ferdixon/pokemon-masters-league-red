@@ -44,22 +44,16 @@ CeladonGymErikaPostBattleScript:
 	ld [wJoyIgnore], a
 
 CeladonGymReceiveTM21:
-	ld a, TEXT_CELADONGYM_RAINBOWBADGE_INFO
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped badge info text
 	SetEvent EVENT_BEAT_ERIKA
 	lb bc, TM_MEGA_DRAIN, 1
-	call GiveItem
-	jr nc, .BagFull
-	ld a, TEXT_CELADONGYM_RECEIVED_TM21
-	ldh [hTextID], a
-	call DisplayTextID
+	; call GiveItem (PML disabled)
+	; jr nc, .BagFull (PML disabled)
+	; PML: skipped received_tm text
 	SetEvent EVENT_GOT_TM21
 	jr .gymVictory
 .BagFull
-	ld a, TEXT_CELADONGYM_TM21_NO_ROOM
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped no_room text
 .gymVictory
 	ld hl, wObtainedBadges
 	set BIT_RAINBOWBADGE, [hl]
@@ -113,12 +107,10 @@ CeladonGymErikaText:
 	call DisableWaitingAfterTextDisplay
 	jr .done
 .afterBeat
-	ld hl, .PostBattleAdviceText
-	call PrintText
+	; PML: skipped post-battle text
 	jr .done
 .beforeBeat
-	ld hl, .PreBattleText
-	call PrintText
+	; PML: skipped pre-battle text
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]

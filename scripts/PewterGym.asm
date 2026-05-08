@@ -44,22 +44,16 @@ PewterGymBrockPostBattle:
 	ld [wJoyIgnore], a
 ; fallthrough
 PewterGymScriptReceiveTM34:
-	ld a, TEXT_PEWTERGYM_BROCK_WAIT_TAKE_THIS
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped wait_take_this text
 	SetEvent EVENT_BEAT_BROCK
 	lb bc, TM_BIDE, 1
-	call GiveItem
-	jr nc, .BagFull
-	ld a, TEXT_PEWTERGYM_RECEIVED_TM34
-	ldh [hTextID], a
-	call DisplayTextID
+	; call GiveItem (PML disabled)
+	; jr nc, .BagFull (PML disabled)
+	; PML: skipped received_tm text
 	SetEvent EVENT_GOT_TM34
 	jr .gymVictory
 .BagFull
-	ld a, TEXT_PEWTERGYM_TM34_NO_ROOM
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped no_room text
 .gymVictory
 	ld hl, wObtainedBadges
 	set BIT_BOULDERBADGE, [hl]
@@ -109,8 +103,7 @@ PewterGymBrockText:
 	call PrintText
 	jr .done
 .beforeBeat
-	ld hl, .PreBattleText
-	call PrintText
+	; PML: skipped pre-battle text
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]

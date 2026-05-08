@@ -288,6 +288,7 @@ INCLUDE "data/trainers/special_moves.asm"
 INCLUDE "data/trainers/parties.asm"
 
 TrainerAI:
+	ret ; PML: disable AI item use
 	and a
 	ld a, [wIsInBattle]
 	dec a

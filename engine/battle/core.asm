@@ -837,7 +837,7 @@ FaintEnemyPokemon:
 .giveExpToMonsThatFought
 	xor a
 	ld [wBoostExpByExpAll], a
-	callfar GainExperience
+	; PML: callfar GainExperience disabled
 	pop af
 	ret z ; return if no exp all
 
@@ -855,7 +855,8 @@ FaintEnemyPokemon:
 	jr nz, .gainExpFlagsLoop
 	ld a, b
 	ld [wPartyGainExpFlags], a
-	jpfar GainExperience
+	jp .skipExp ; PML: exp disabled
+.skipExp
 
 EnemyMonFaintedText:
 	text_far _EnemyMonFaintedText

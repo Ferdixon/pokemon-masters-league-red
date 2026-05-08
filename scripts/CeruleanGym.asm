@@ -44,22 +44,16 @@ CeruleanGymMistyPostBattleScript:
 	ld [wJoyIgnore], a
 
 CeruleanGymReceiveTM11:
-	ld a, TEXT_CERULEANGYM_MISTY_CASCADE_BADGE_INFO
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped badge_info text
 	SetEvent EVENT_BEAT_MISTY
 	lb bc, TM_BUBBLEBEAM, 1
-	call GiveItem
-	jr nc, .BagFull
-	ld a, TEXT_CERULEANGYM_MISTY_RECEIVED_TM11
-	ldh [hTextID], a
-	call DisplayTextID
+	; call GiveItem (PML disabled)
+	; jr nc, .BagFull (PML disabled)
+	; PML: skipped received_tm text
 	SetEvent EVENT_GOT_TM11
 	jr .gymVictory
 .BagFull
-	ld a, TEXT_CERULEANGYM_MISTY_TM11_NO_ROOM
-	ldh [hTextID], a
-	call DisplayTextID
+	; PML: skipped no_room text
 .gymVictory
 	ld hl, wObtainedBadges
 	set BIT_CASCADEBADGE, [hl]
@@ -99,12 +93,10 @@ CeruleanGymMistyText:
 	call DisableWaitingAfterTextDisplay
 	jr .done
 .afterBeat
-	ld hl, .TM11ExplanationText
-	call PrintText
+	; PML: skipped TM explanation
 	jr .done
 .beforeBeat
-	ld hl, .PreBattleText
-	call PrintText
+	; PML: skipped pre-battle text
 	ld hl, wStatusFlags3
 	set BIT_TALKED_TO_TRAINER, [hl]
 	set BIT_PRINT_END_BATTLE_TEXT, [hl]

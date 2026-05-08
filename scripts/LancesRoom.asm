@@ -86,12 +86,8 @@ LanceTriggerMovementCoords:
 
 LancesRoomLanceEndBattleScript:
 	call EndTrainerBattle
-	ld a, [wIsInBattle]
-	cp $ff
-	jp z, ResetLanceScript
-	ld a, TEXT_LANCESROOM_LANCE
-	ldh [hTextID], a
-	jp DisplayTextID
+	SetEvent EVENT_BEAT_LANCE
+	jp ResetLanceScript
 
 WalkToLance:
 ; Moves the player down the hallway to Lance's room.

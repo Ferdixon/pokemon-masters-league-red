@@ -56,14 +56,14 @@ OakSpeech:
 	ld a, 1
 	ld [wItemQuantity], a
 	call AddItemToInventory
-	ld a, [wDefaultMap]
+	ld a, PEWTER_GYM
 	ld [wDestinationMap], a
 	call PrepareForSpecialWarp
 	xor a
 	ldh [hTileAnimations], a
 	ld a, [wStatusFlags6]
 	bit BIT_DEBUG_MODE, a
-	jp nz, .skipSpeech
+	jp .skipSpeech
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
 	call IntroDisplayPicCenteredOrUpperRight

@@ -6,10 +6,10 @@ ChampionsRoom_Object:
 	db $3 ; border block
 
 	def_warp_events
-	warp_event  3,  7, LANCES_ROOM, 2
-	warp_event  4,  7, LANCES_ROOM, 3
-	warp_event  3,  0, HALL_OF_FAME, 1
-	warp_event  4,  0, HALL_OF_FAME, 1
+	warp_event  3,  7, OAKS_LAB, 2
+	warp_event  4,  7, OAKS_LAB, 2
+	warp_event  3,  0, OAKS_LAB, 2
+	warp_event  4,  0, OAKS_LAB, 2
 
 	def_bg_events
 

@@ -319,7 +319,18 @@ StartNewGame:
 	res BIT_DEBUG_MODE, [hl]
 	; fallthrough
 StartNewGameDebug:
+	; PML: skip Oak speech but keep essential init
 	call OakSpeech
+	xor a
+	ld [wMonDataLocation], a
+	ld hl, wPokedexSeen
+	ld b, 19
+.fillDexSeen
+	ld a, $ff
+	ld [hli], a
+	dec b
+	jr nz, .fillDexSeen
+	SetEvent EVENT_GOT_POKEDEX
 	ld c, 20
 	call DelayFrames
 

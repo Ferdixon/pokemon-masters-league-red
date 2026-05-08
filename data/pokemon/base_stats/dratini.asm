@@ -10,7 +10,7 @@
 	INCBIN "gfx/pokemon/front/dratini.pic", 0, 1 ; sprite dimensions
 	dw DratiniPicFront, DratiniPicBack
 
-	db WRAP, LEER, NO_MOVE, NO_MOVE ; level 1 learnset
+	db THUNDERBOLT, BODY_SLAM, ICE_BEAM, SURF ; level 1 learnset
 	db GROWTH_SLOW ; growth rate
 
 	; tm/hm learnset

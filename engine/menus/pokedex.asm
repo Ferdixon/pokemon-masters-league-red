@@ -102,9 +102,9 @@ HandlePokedexSideMenu:
 	and a
 	jr z, .choseData
 	dec a
-	jr z, .choseCry
+	jp z, .choseCry
 	dec a
-	jr z, .choseArea
+	jp z, .choseArea
 ; chose Quit
 	ld b, 1
 .exitSideMenu
@@ -142,15 +142,96 @@ HandlePokedexSideMenu:
 
 ; play pokemon cry
 .choseCry
+	; ON: add this pokemon to party
+	ld a, [wPartyCount]
+	cp 6
+	jp nc, .pickDone
 	ld a, [wPokedexNum]
-	call GetCryData
-	call PlaySound
-	jr .handleMenuInput
+	ld d, a
+	ld hl, wPartySpecies
+	ld b, 6
+.pickScan
+	ld a, [hli]
+	cp -1
+	jr z, .pickAdd
+	cp d
+	jp z, .pickDone
+	dec b
+	jr nz, .pickScan
+.pickAdd
+	ld a, [wPokedexNum]
+	ld [wCurPartySpecies], a
+	ld a, 100
+	ld [wCurEnemyLevel], a
+	xor a
+	ld [wMonDataLocation], a
+	push bc
+	call AddPartyMon
+	pop bc
+	; PML: overwrite party member's moves with base stats level-1 moves
+	call PMLSetPickedMonMoves
+	ld a, [wPokedexNum]
+	dec a
+	ld c, a
+	ld hl, wPokedexOwned
+	ld b, FLAG_SET
+	predef FlagActionPredef
+.pickDone
+	ld b, 0
+	jp .exitSideMenu
 
 .choseArea
-	predef LoadTownMap_Nest ; display pokemon areas
+	; OFF: remove this pokemon from party
+	ld a, [wPokedexNum]
+	ld d, a
+	ld hl, wPartySpecies
 	ld b, 0
-	jr .exitSideMenu
+.unpickScan
+	ld a, [hl]
+	cp -1
+	jp z, .unpickDone
+	cp d
+	jr z, .unpickFound
+	inc hl
+	inc b
+	ld a, b
+	cp 6
+	jr c, .unpickScan
+	jp .unpickDone
+.unpickFound
+	ld a, b
+	ld [wWhichPokemon], a
+	call RemovePokemon
+	; Direct memory clear of owned bit
+	ld a, [wPokedexNum]
+	dec a            ; a = 0..150
+	ld e, a
+	and $f8          ; high bits = byte offset * 8
+	srl a
+	srl a
+	srl a            ; a = byte offset
+	ld d, 0
+	ld l, a
+	ld h, d
+	ld bc, wPokedexOwned
+	add hl, bc       ; hl = wPokedexOwned + byte offset
+	ld a, e
+	and $07          ; a = bit number (0-7)
+	ld b, a
+	ld a, $01
+	inc b
+.shiftLoop
+	dec b
+	jr z, .shiftDone
+	add a
+	jr .shiftLoop
+.shiftDone
+	cpl              ; flip bits
+	and [hl]         ; clear our bit
+	ld [hl], a
+.unpickDone
+	ld b, 0
+	jp .exitSideMenu
 
 ; handles the list of pokemon on the left of the pokedex screen
 ; sets carry flag if player presses A, unsets carry flag if player presses B
@@ -370,8 +451,8 @@ PokedexContentsText:
 
 PokedexMenuItemsText:
 	db   "DATA"
-	next "CRY"
-	next "AREA"
+	next "ON"
+	next "OFF"
 	next "QUIT@"
 
 ; tests if a pokemon's bit is set in the seen or owned pokemon bit fields
@@ -661,3 +742,37 @@ IndexToPokedex:
 	ret
 
 INCLUDE "data/pokemon/dex_order.asm"
+
+
+; PML: After AddPartyMon, copy base stats level 1 moves into the new party member's move slots
+PMLSetPickedMonMoves:
+	ld a, [wPartyCount]
+	dec a
+	; a = index of newly added mon (0-5)
+	ld bc, wPartyMon2 - wPartyMon1
+	ld hl, wPartyMon1Moves
+.findMoves
+	and a
+	jr z, .gotMoveSlot
+	add hl, bc
+	dec a
+	jr .findMoves
+.gotMoveSlot
+	; hl points to wPartyMonNMoves (4 bytes)
+	; Copy base stats moves (level 1 learnset) for wCurPartySpecies into [hl]
+	push hl
+	ld a, [wCurPartySpecies]
+	ld [wCurSpecies], a
+	call GetMonHeader
+	pop hl
+	; wMonHMoves contains 4 moves loaded by GetMonHeader
+	ld de, wMonHMoves
+	ld b, 4
+.copyLoop
+	ld a, [de]
+	ld [hli], a
+	inc de
+	dec b
+	jr nz, .copyLoop
+	; Reset PP for these moves
+	ret

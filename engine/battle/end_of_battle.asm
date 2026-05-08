@@ -1,4 +1,6 @@
 EndOfBattle:
+	; PML: heal entire party after battle
+	predef HealParty
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
 	jr nz, .notLinkBattle
@@ -28,21 +30,11 @@ EndOfBattle:
 	ld a, [wBattleResult]
 	and a
 	jr nz, .resetVariables
-	ld hl, wTotalPayDayMoney
-	ld a, [hli]
-	or [hl]
-	inc hl
-	or [hl]
-	jr z, .evolution ; if pay day money is 0, jump
-	ld de, wPlayerMoney + 2
-	ld c, $3
-	predef AddBCDPredef
-	ld hl, PickUpPayDayMoneyText
-	call PrintText
+	; PML: PayDay money disabled
 .evolution
+	; PML: evolution disabled
 	xor a
 	ld [wForceEvolution], a
-	predef EvolutionAfterBattle
 .resetVariables
 	xor a
 	ld [wLowHealthAlarm], a ;disable low health alarm

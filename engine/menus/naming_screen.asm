@@ -11,13 +11,14 @@ AskName:
 	ld a, [wCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetMonName
-	ld hl, DoYouWantToNicknameText
-	call PrintText
+	
+	
 	hlcoord 14, 7
 	lb bc, 8, 15
 	ld a, TWO_OPTION_MENU
 	ld [wTextBoxID], a
-	call DisplayTextBoxID
+	ld a, 1
+	ld [wCurrentMenuItem], a
 	pop hl
 	ld a, [wCurrentMenuItem]
 	and a
